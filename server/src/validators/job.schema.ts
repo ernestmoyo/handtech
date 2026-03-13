@@ -22,3 +22,7 @@ export const updateJobComplianceSchema = z.object({
   cocIssued: z.boolean().optional(),
   sansCompliant: z.boolean().optional(),
 });
+
+export const assignTechnicianSchema = z.object({
+  technicianId: z.string().uuid('Invalid technician ID'),
+});

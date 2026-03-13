@@ -26,7 +26,7 @@ export default function TechnicianDetailPage() {
       </Button>
 
       <PageHeader
-        title={`${(tech as any).user?.firstName ?? ''} ${(tech as any).user?.lastName ?? ''}`}
+        title={`${tech.user?.firstName ?? ''} ${tech.user?.lastName ?? ''}`}
         subtitle={tech.employeeCode}
         actions={
           <div className="flex items-center gap-2">
@@ -42,8 +42,8 @@ export default function TechnicianDetailPage() {
         <Card>
           <CardHeader><CardTitle className="text-sm">Contact</CardTitle></CardHeader>
           <CardContent className="text-sm space-y-2">
-            <div><span className="text-gray-500">Email:</span> {(tech as any).user?.email}</div>
-            <div><span className="text-gray-500">Phone:</span> {(tech as any).user?.phone ?? 'N/A'}</div>
+            <div><span className="text-gray-500">Email:</span> {tech.user?.email}</div>
+            <div><span className="text-gray-500">Phone:</span> {tech.user?.phone ?? 'N/A'}</div>
             <div><span className="text-gray-500">Hire Date:</span> {formatDate(tech.hireDate)}</div>
           </CardContent>
         </Card>
@@ -90,7 +90,7 @@ export default function TechnicianDetailPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                {jobs.map((j: any) => (
+                {jobs.map((j) => (
                   <tr key={j.id} onClick={() => navigate(`/jobs/${j.id}`)} className="cursor-pointer hover:bg-gray-50">
                     <td className="px-4 py-3 text-sm font-medium text-navy">{j.jobNumber}</td>
                     <td className="px-4 py-3 text-sm">{j.title}</td>

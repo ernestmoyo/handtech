@@ -23,3 +23,9 @@ export const updateQuoteSchema = createQuoteSchema.partial();
 export const updateQuoteStatusSchema = z.object({
   status: z.enum(['DRAFT', 'SENT', 'ACCEPTED', 'DECLINED']),
 });
+
+export const convertQuoteSchema = z.object({
+  scheduledDate: z.string().min(1, 'Scheduled date is required'),
+  technicianId: z.string().uuid('Invalid technician ID').optional(),
+  title: z.string().optional(),
+});

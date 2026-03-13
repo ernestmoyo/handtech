@@ -19,3 +19,7 @@ export const updateLeadStatusSchema = z.object({
   status: z.enum(['NEW', 'CONTACTED', 'QUOTE_SENT', 'IN_PROGRESS', 'COMPLETED', 'LOST']),
   lostReason: z.string().optional(),
 });
+
+export const assignLeadTechnicianSchema = z.object({
+  technicianId: z.string().uuid('Invalid technician ID'),
+});

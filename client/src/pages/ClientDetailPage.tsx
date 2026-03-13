@@ -65,7 +65,7 @@ export default function ClientDetailPage() {
     date: string;
   }) => {
     await addCommunication.mutateAsync({
-      type: values.type as any,
+      type: values.type as 'PHONE' | 'EMAIL' | 'WHATSAPP' | 'IN_PERSON' | 'SITE_VISIT',
       subject: values.subject,
       content: values.content,
       date: values.date,

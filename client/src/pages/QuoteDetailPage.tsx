@@ -25,7 +25,7 @@ export default function QuoteDetailPage() {
   if (isLoading) return <div className="p-8 text-center text-gray-500">Loading...</div>;
   if (!quote) return <div className="p-8 text-center text-gray-500">Quote not found</div>;
 
-  const lineItems = (quote.lineItems as any[]) ?? [];
+  const lineItems = quote.lineItems ?? [];
 
   const handleConvert = async () => {
     const result = await convertToJob.mutateAsync(quote.id);
@@ -65,7 +65,7 @@ export default function QuoteDetailPage() {
             Mark as {s.label}
           </Button>
         ))}
-        {quote.status === 'ACCEPTED' && !(quote as any).job && (
+        {quote.status === 'ACCEPTED' && (
           <Button size="sm" onClick={handleConvert} disabled={convertToJob.isPending} className="gap-1 bg-green-600 hover:bg-green-700">
             <FileCheck className="h-3.5 w-3.5" /> Convert to Job
           </Button>
@@ -76,9 +76,9 @@ export default function QuoteDetailPage() {
         <Card>
           <CardHeader><CardTitle className="text-sm">Client</CardTitle></CardHeader>
           <CardContent className="text-sm space-y-1">
-            <p className="font-medium"><Link to={`/clients/${quote.clientId}`} className="text-navy hover:underline">{(quote as any).client?.firstName} {(quote as any).client?.lastName}</Link></p>
-            {(quote as any).client?.companyName && <p className="text-gray-500">{(quote as any).client.companyName}</p>}
-            {(quote as any).client?.phone && <p className="text-gray-500">{(quote as any).client.phone}</p>}
+            <p className="font-medium"><Link to={`/clients/${quote.clientId}`} className="text-navy hover:underline">{quote.client?.firstName} {quote.client?.lastName}</Link></p>
+            {quote.client?.companyName && <p className="text-gray-500">{quote.client?.companyName}</p>}
+            {quote.client?.phone && <p className="text-gray-500">{quote.client?.phone}</p>}
           </CardContent>
         </Card>
         <Card>
@@ -112,7 +112,7 @@ export default function QuoteDetailPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
-              {lineItems.map((item: any, i: number) => (
+              {lineItems.map((item, i) => (
                 <tr key={i}>
                   <td className="px-4 py-3 text-sm">{item.description}</td>
                   <td className="px-4 py-3 text-sm text-right tabular-nums">{item.quantity}</td>

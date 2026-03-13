@@ -65,9 +65,9 @@ export default function JobDetailPage() {
         <Card>
           <CardHeader><CardTitle className="text-sm">Client</CardTitle></CardHeader>
           <CardContent className="text-sm space-y-1">
-            <p className="font-medium"><Link to={`/clients/${job.clientId}`} className="text-navy hover:underline">{(job as any).client?.firstName} {(job as any).client?.lastName}</Link></p>
-            {(job as any).client?.companyName && <p className="text-gray-500">{(job as any).client.companyName}</p>}
-            {(job as any).client?.phone && <p className="text-gray-500">{(job as any).client.phone}</p>}
+            <p className="font-medium"><Link to={`/clients/${job.clientId}`} className="text-navy hover:underline">{job.client?.firstName} {job.client?.lastName}</Link></p>
+            {job.client?.companyName && <p className="text-gray-500">{job.client?.companyName}</p>}
+            {job.client?.phone && <p className="text-gray-500">{job.client?.phone}</p>}
           </CardContent>
         </Card>
 
@@ -85,10 +85,10 @@ export default function JobDetailPage() {
         <Card>
           <CardHeader><CardTitle className="text-sm">Assignment</CardTitle></CardHeader>
           <CardContent className="text-sm space-y-2">
-            {(job as any).technician ? (
+            {job.technician ? (
               <>
-                <p className="font-medium">{(job as any).technician.user?.firstName} {(job as any).technician.user?.lastName}</p>
-                <p className="text-gray-500">{(job as any).technician.employeeCode}</p>
+                <p className="font-medium">{job.technician.user?.firstName} {job.technician.user?.lastName}</p>
+                <p className="text-gray-500">{job.technician.employeeCode}</p>
               </>
             ) : (
               <p className="text-gray-400 italic">No technician assigned</p>
@@ -96,7 +96,7 @@ export default function JobDetailPage() {
             {job.quoteId && (
               <div className="border-t pt-2 mt-2">
                 <p className="text-gray-500 text-xs uppercase tracking-wider">From Quote</p>
-                <Link to={`/quotes/${job.quoteId}`} className="text-navy hover:underline">{(job as any).quote?.quoteNumber ?? 'View Quote'}</Link>
+                <Link to={`/quotes/${job.quoteId}`} className="text-navy hover:underline">{job.quote?.quoteNumber ?? 'View Quote'}</Link>
               </div>
             )}
           </CardContent>

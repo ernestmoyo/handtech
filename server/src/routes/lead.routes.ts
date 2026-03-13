@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { authenticate } from '../middleware/auth.js';
+import { authenticate, authorize } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
-import { createLeadSchema, updateLeadSchema, updateLeadStatusSchema } from '../validators/lead.schema.js';
+import { createLeadSchema, updateLeadSchema, updateLeadStatusSchema, assignLeadTechnicianSchema } from '../validators/lead.schema.js';
 import * as leadController from '../controllers/lead.controller.js';
 
 const router = Router();
@@ -11,8 +11,7 @@ router.post('/', authenticate, validate(createLeadSchema), leadController.create
 router.get('/pipeline', authenticate, leadController.getPipeline);
 router.get('/:id', authenticate, leadController.getById);
 router.put('/:id', authenticate, validate(updateLeadSchema), leadController.update);
-router.delete('/:id', authenticate, leadController.remove);
 router.patch('/:id/status', authenticate, validate(updateLeadStatusSchema), leadController.updateStatus);
-router.patch('/:id/assign', authenticate, leadController.assignTechnician);
+router.patch('/:id/assign', authenticate, authorize('ADMIN', 'MANAGER'), validate(assignLeadTechnicianSchema), leadController.assignTechnician);
 
 export default router;

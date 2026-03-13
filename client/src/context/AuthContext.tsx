@@ -6,7 +6,7 @@ import {
   useCallback,
   type ReactNode,
 } from 'react';
-import api from '@/lib/api';
+import api, { setOnUnauthorized } from '@/lib/api';
 import type { User } from '@/types';
 
 interface AuthContextType {
@@ -30,6 +30,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   });
   const [isLoading, setIsLoading] = useState(true);
 
+  const logout = useCallback(() => {
+    setUser(null);
+    setToken(null);
+    localStorage.removeItem('handtech_token');
+    localStorage.removeItem('handtech_refresh_token');
+    localStorage.removeItem('handtech_user');
+  }, []);
+
+  // Wire up the API interceptor's 401 handler to our logout
+  useEffect(() => {
+    setOnUnauthorized(logout);
+  }, [logout]);
+
   useEffect(() => {
     const verifyToken = async () => {
       if (!token) {
@@ -45,6 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(null);
         setToken(null);
         localStorage.removeItem('handtech_token');
+        localStorage.removeItem('handtech_refresh_token');
         localStorage.removeItem('handtech_user');
       } finally {
         setIsLoading(false);
@@ -55,18 +69,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(async (email: string, password: string) => {
     const response = await api.post('/auth/login', { email, password });
-    const { accessToken, user: userData } = response.data;
+    const { accessToken, refreshToken, user: userData } = response.data;
     setToken(accessToken);
     setUser(userData);
     localStorage.setItem('handtech_token', accessToken);
+    if (refreshToken) {
+      localStorage.setItem('handtech_refresh_token', refreshToken);
+    }
     localStorage.setItem('handtech_user', JSON.stringify(userData));
-  }, []);
-
-  const logout = useCallback(() => {
-    setUser(null);
-    setToken(null);
-    localStorage.removeItem('handtech_token');
-    localStorage.removeItem('handtech_user');
   }, []);
 
   return (

@@ -9,7 +9,7 @@ const router = Router();
 router.get('/', authenticate, technicianController.getAll);
 router.post('/', authenticate, authorize('ADMIN', 'MANAGER'), validate(createTechnicianSchema), technicianController.create);
 router.get('/:id', authenticate, technicianController.getById);
-router.put('/:id', authenticate, validate(updateTechnicianSchema), technicianController.update);
+router.put('/:id', authenticate, authorize('ADMIN', 'MANAGER'), validate(updateTechnicianSchema), technicianController.update);
 router.get('/:id/jobs', authenticate, technicianController.getJobs);
 router.get('/:id/schedule', authenticate, technicianController.getSchedule);
 

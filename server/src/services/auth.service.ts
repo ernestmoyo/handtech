@@ -1,7 +1,7 @@
 import prisma from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { hashPassword, comparePassword } from '../utils/password.js';
-import { generateAccessToken, generateRefreshToken } from '../utils/jwt.js';
+import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../utils/jwt.js';
 
 export async function login(email: string, password: string) {
   const user = await prisma.user.findUnique({ where: { email } });
@@ -97,6 +97,27 @@ export async function changePassword(userId: string, currentPassword: string, ne
   });
 
   return { message: 'Password changed successfully' };
+}
+
+export async function refreshAccessToken(token: string) {
+  try {
+    const payload = verifyRefreshToken(token);
+
+    // Verify user still exists and is active
+    const user = await prisma.user.findUnique({ where: { id: payload.userId } });
+    if (!user || !user.isActive) {
+      throw new AppError('Invalid refresh token', 401, 'INVALID_TOKEN');
+    }
+
+    const newPayload = { userId: user.id, email: user.email, role: user.role };
+    const accessToken = generateAccessToken(newPayload);
+    const newRefreshToken = generateRefreshToken(newPayload);
+
+    return { accessToken, refreshToken: newRefreshToken };
+  } catch (err) {
+    if (err instanceof AppError) throw err;
+    throw new AppError('Invalid or expired refresh token', 401, 'INVALID_TOKEN');
+  }
 }
 
 export async function getProfile(userId: string) {
